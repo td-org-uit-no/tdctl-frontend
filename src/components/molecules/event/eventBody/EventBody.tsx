@@ -9,7 +9,7 @@ import ToggleButton from 'components/atoms/toggleButton/ToggleButton';
 import { Text } from '@chakra-ui/react';
 import { ListItem, List, ListIcon } from '@chakra-ui/react';
 import { MdCheckCircle, MdBlock } from 'react-icons/md';
-import { getJoinedParticipants, updateEvent, uploadEventPicture } from 'api';
+import { getParticipantCount, updateEvent, uploadEventPicture } from 'api';
 import {
   addressValidator,
   dateValidator,
@@ -384,23 +384,19 @@ export const EventInfo: React.FC<{ event: Event; role: RoleOptions }> = ({
       return;
     }
     try {
-      const resp = await getJoinedParticipants(event.eid);
-      const str = getParticipantsText(event?.maxParticipants, resp.length);
+      const resp = await getParticipantCount(event.eid);
+      const str = getParticipantsText(event?.maxParticipants, resp.count);
       setParticipantText(str);
     } catch (error) {
-      if (error.statusCode === 401) {
+      if (error.statusCode === 401 || error.statusCode === 403) {
         const str = getParticipantsText(event?.maxParticipants);
         setParticipantText(str);
-      }
-      if (error.statusCode === 403) {
-        setParticipantText('Logg inn for å se flere detaljer');
       }
     }
   }, [event.eid, event?.maxParticipants]);
 
   useEffect(() => {
-    // only fetch participants list when the list is actually used
-    // the list/number of participants should only be displayed for admins and events with no cap
+    // admins get the count for every event, members only for events with no cap
     getNumberOfParticipants();
   }, [getNumberOfParticipants, authenticated]);
 
