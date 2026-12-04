@@ -47,6 +47,9 @@ export const getEventImage = (eid: string): Promise<{ image: any }> =>
 export const getJoinedParticipants = (eid: string): Promise<Participant[]> =>
   get<Participant[]>('event/' + eid + '/participants');
 
+export const getParticipantCount = (eid: string): Promise<{ count: number }> =>
+  get<{ count: number }>('event/' + eid + '/participants/count');
+
 export const updateEvent = (eid: string, eventUpdate: EventUpdate) =>
   put<EventUpdate>('event/' + eid, eventUpdate);
 
