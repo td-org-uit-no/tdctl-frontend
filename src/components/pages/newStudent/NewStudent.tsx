@@ -24,7 +24,6 @@ import FAQ from './FAQ';
 import About from '../aboutTD/About';
 import faddere from 'assets/new-student/faddere.jpg';
 import pils from 'assets/new-student/pils-crop.jpeg';
-import agendaImage from 'assets/new-student/fadderuka-agenda.png';
 import { useContext } from 'react';
 
 const FadderUka = () => {
@@ -159,7 +158,6 @@ const NewStudentsPage = () => {
               isFitted>
               <TabList>
                 <Tab>Fadderuka</Tab>
-                <Tab>Program</Tab>
                 <Tab>Om TD</Tab>
                 <Tab>FAQ</Tab>
               </TabList>
@@ -167,12 +165,6 @@ const NewStudentsPage = () => {
                 <TabPanel>
                   <FadderUka />
                 </TabPanel>
-                <TabPanel bg="transparent">
-                  <Flex justify="center" align="center" minH="300px">
-                    <Image src={agendaImage} alt="Coming soon" />
-                  </Flex>
-                </TabPanel>
-
                 <TabPanel>
                   <About />
                 </TabPanel>

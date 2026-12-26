@@ -212,18 +212,6 @@ const FAQ = () => {
             til UiT og sentrum.
           </Text>
         </FAQItem>
-        <FAQItem Q="Hva er DRIV?">
-          DRIV er et utested i Tromsø sentrum som er drevet av
-          Studentsamskipnaden og som stort sett baserer seg på frivillige
-          studenter for å tilby arrangementer som ukentlig Quiz og diverse
-          konserter. I løpet av et semester dukker det opp mange artige
-          arrangementer som er verdt å få med seg på{' '}
-          <Link href="https://driv.no/" isExternal>
-            nettsiden deres.
-          </Link>{' '}
-          Blant annet pleier Fri Flyt Film Tour å arrangeres på DRIV på høsten
-          for de som er interessert i ski.
-        </FAQItem>
         <FAQItem Q="Finnes det et idrettslag for studenter i Tromsø?">
           Ja, TSI er idrettslaget for alle studenter ved UiT. Det finnes grupper
           for de fleste idrettene du kan tenke deg, og dersom den ikke allerede
